@@ -1,4 +1,8 @@
 import { deleteMusic, upsertMusic } from "@/app/admin/actions";
+import {
+  ADMIN_CHECKBOX_CLASS,
+  ADMIN_INPUT_CLASS,
+} from "@/components/admin/admin-field-classes";
 import { ResourceTable } from "@/components/admin/resource-table";
 import { createClient } from "@/utils/supabase/server";
 
@@ -44,26 +48,26 @@ export default async function AdminMusicPage() {
         <form action={upsertMusic} className="grid gap-3 sm:grid-cols-2">
           <label className="space-y-1 sm:col-span-2">
             <span className="text-xs text-white/60">Title</span>
-            <input name="title" required className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="title" required className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="space-y-1 sm:col-span-2">
             <span className="text-xs text-white/60">Caption</span>
-            <input name="caption" className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="caption" className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="space-y-1 sm:col-span-2">
             <span className="text-xs text-white/60">Spotify embed path (e.g. track/… or album/…)</span>
-            <input name="embed_path" className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="embed_path" className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="space-y-1">
             <span className="text-xs text-white/60">IFrame height</span>
-            <input name="height" type="number" defaultValue={232} className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="height" type="number" defaultValue={232} className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="space-y-1">
             <span className="text-xs text-white/60">Sort order</span>
-            <input name="sort_order" type="number" defaultValue={0} className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="sort_order" type="number" defaultValue={0} className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="flex items-center gap-2 pt-6">
-            <input name="published" type="checkbox" className="size-4" />
+            <input name="published" type="checkbox" className={ADMIN_CHECKBOX_CLASS} />
             <span className="text-sm">Published</span>
           </label>
           <div className="sm:col-span-2">

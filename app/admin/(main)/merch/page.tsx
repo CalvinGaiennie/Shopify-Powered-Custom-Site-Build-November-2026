@@ -1,4 +1,8 @@
 import { deleteMerch, upsertMerch } from "@/app/admin/actions";
+import {
+  ADMIN_CHECKBOX_CLASS,
+  ADMIN_INPUT_CLASS,
+} from "@/components/admin/admin-field-classes";
 import { ResourceTable } from "@/components/admin/resource-table";
 import { createClient } from "@/utils/supabase/server";
 
@@ -44,26 +48,26 @@ export default async function AdminMerchPage() {
         <form action={upsertMerch} className="grid gap-3 sm:grid-cols-2">
           <label className="space-y-1 sm:col-span-2">
             <span className="text-xs text-white/60">Title</span>
-            <input name="title" required className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="title" required className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="space-y-1">
             <span className="text-xs text-white/60">Price (display)</span>
-            <input name="price_display" placeholder="$28.00" className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="price_display" placeholder="$28.00" className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="space-y-1">
             <span className="text-xs text-white/60">Link</span>
-            <input name="link" type="url" className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="link" type="url" className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="space-y-1 sm:col-span-2">
             <span className="text-xs text-white/60">Image URL</span>
-            <input name="image_url" type="url" className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="image_url" type="url" className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="space-y-1">
             <span className="text-xs text-white/60">Sort order</span>
-            <input name="sort_order" type="number" defaultValue={0} className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="sort_order" type="number" defaultValue={0} className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="flex items-center gap-2 pt-6">
-            <input name="published" type="checkbox" className="size-4" />
+            <input name="published" type="checkbox" className={ADMIN_CHECKBOX_CLASS} />
             <span className="text-sm">Published</span>
           </label>
           <div className="sm:col-span-2">

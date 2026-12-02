@@ -1,4 +1,8 @@
 import { deleteShow, upsertShow } from "@/app/admin/actions";
+import {
+  ADMIN_CHECKBOX_CLASS,
+  ADMIN_INPUT_CLASS,
+} from "@/components/admin/admin-field-classes";
 import { ResourceTable } from "@/components/admin/resource-table";
 import { createClient } from "@/utils/supabase/server";
 
@@ -46,30 +50,30 @@ export default async function AdminShowsPage() {
           <input type="hidden" name="id" value="" />
           <label className="space-y-1 sm:col-span-2">
             <span className="text-xs text-white/60">Title (optional)</span>
-            <input name="title" className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="title" className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="space-y-1">
             <span className="text-xs text-white/60">Venue</span>
-            <input name="venue" required className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="venue" required className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="space-y-1">
             <span className="text-xs text-white/60">City</span>
-            <input name="city" className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="city" className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="space-y-1">
             <span className="text-xs text-white/60">Show date</span>
-            <input name="show_date" type="date" required className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="show_date" type="date" required className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="space-y-1">
             <span className="text-xs text-white/60">Ticket URL</span>
-            <input name="ticket_url" type="url" className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="ticket_url" type="url" className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="space-y-1">
             <span className="text-xs text-white/60">Sort order</span>
-            <input name="sort_order" type="number" defaultValue={0} className="w-full border border-white/25 bg-transparent px-2 py-1.5" />
+            <input name="sort_order" type="number" defaultValue={0} className={ADMIN_INPUT_CLASS} />
           </label>
           <label className="flex items-center gap-2 pt-6">
-            <input name="published" type="checkbox" className="size-4" />
+            <input name="published" type="checkbox" className={ADMIN_CHECKBOX_CLASS} />
             <span className="text-sm">Published</span>
           </label>
           <div className="sm:col-span-2">
