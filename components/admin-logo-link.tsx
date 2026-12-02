@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useRef } from "react";
 import { assets } from "@/data/site";
@@ -24,40 +23,34 @@ export function AdminLogoLink() {
     }, RESET_MS);
   }, []);
 
-  const scrollToHome = useCallback(() => {
-    document.getElementById("home")?.scrollIntoView({ behavior: "smooth" });
-  }, []);
+  const onLogoClick = useCallback(() => {
+    clickCount.current += 1;
+    scheduleReset();
 
-  const onLogoClick = useCallback(
-    (event: React.MouseEvent<HTMLAnchorElement>) => {
-      event.preventDefault();
-      clickCount.current += 1;
-      scheduleReset();
-
-      if (clickCount.current >= REQUIRED_CLICKS) {
-        clickCount.current = 0;
-        if (resetTimer.current) {
-          clearTimeout(resetTimer.current);
-        }
-        router.push("/admin/login");
-        return;
+    if (clickCount.current >= REQUIRED_CLICKS) {
+      clickCount.current = 0;
+      if (resetTimer.current) {
+        clearTimeout(resetTimer.current);
       }
-
-      scrollToHome();
-    },
-    [router, scheduleReset, scrollToHome],
-  );
+      router.push("/admin/login");
+    }
+  }, [router, scheduleReset]);
 
   return (
-    <Link href="#home" className="shrink-0" onClick={onLogoClick} prefetch={false}>
+    <button
+      type="button"
+      className="shrink-0 cursor-pointer border-0 bg-transparent p-0"
+      onClick={onLogoClick}
+      aria-label="Michael Scott Boudreaux"
+    >
       <Image
         src={assets.logo}
-        alt="Michael Scott Boudreaux"
+        alt=""
         width={150}
         height={150}
         className="h-12 w-auto md:h-[82px]"
         priority
       />
-    </Link>
+    </button>
   );
 }
