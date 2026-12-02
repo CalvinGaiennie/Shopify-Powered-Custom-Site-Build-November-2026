@@ -26,10 +26,11 @@ export function AdminNav() {
                 <Link
                   key={tab.href}
                   href={tab.href}
+                  aria-current={active ? "page" : undefined}
                   className={`border px-3 py-1.5 font-display text-xs tracking-[0.18em] transition ${
                     active
-                      ? "border-white bg-white text-msb-brown"
-                      : "border-white/40 text-white hover:border-white"
+                      ? "border-white bg-white !text-[var(--msb-brown)]"
+                      : "border-white/40 text-white hover:border-white hover:!text-white"
                   }`}
                 >
                   {tab.label.toUpperCase()}
