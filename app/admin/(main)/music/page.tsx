@@ -1,18 +1,14 @@
-import { deleteMusic, upsertMusic } from "@/app/admin/actions";
+import { Suspense } from "react";
+
+import { upsertMusic } from "@/app/admin/actions";
 import {
   ADMIN_CHECKBOX_CLASS,
   ADMIN_INPUT_CLASS,
 } from "@/components/admin/admin-field-classes";
-import { ResourceTable } from "@/components/admin/resource-table";
-import { createClient } from "@/utils/supabase/server";
+import { AdminTableSkeleton } from "@/components/admin/admin-table-skeleton";
+import { MusicTableSection } from "@/components/admin/music-table-section";
 
-export default async function AdminMusicPage() {
-  const supabase = await createClient();
-  const { data: rows } = await supabase
-    .from("admin_music")
-    .select("*")
-    .order("sort_order", { ascending: true });
-
+export default function AdminMusicPage() {
   return (
     <div className="space-y-8">
       <div>
@@ -22,26 +18,9 @@ export default async function AdminMusicPage() {
         </p>
       </div>
 
-      <ResourceTable
-        rows={rows ?? []}
-        emptyMessage="No music items yet."
-        columns={[
-          { header: "TITLE", cell: (r) => r.title },
-          { header: "EMBED", cell: (r) => r.embed_path ?? "—" },
-          { header: "PUBLISHED", cell: (r) => (r.published ? "Yes" : "No") },
-          {
-            header: "",
-            cell: (r) => (
-              <form action={deleteMusic}>
-                <input type="hidden" name="id" value={r.id} />
-                <button type="submit" className="text-xs text-red-300 hover:underline">
-                  Delete
-                </button>
-              </form>
-            ),
-          },
-        ]}
-      />
+      <Suspense fallback={<AdminTableSkeleton />}>
+        <MusicTableSection />
+      </Suspense>
 
       <section className="space-y-4 border border-white/15 p-4">
         <h2 className="font-display text-sm tracking-[0.18em]">ADD MUSIC ITEM</h2>
