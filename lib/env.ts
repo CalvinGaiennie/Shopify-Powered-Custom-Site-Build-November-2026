@@ -1,3 +1,14 @@
+export function getSupabaseConfig() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+  return {
+    url,
+    publishableKey,
+    isConfigured: Boolean(url && publishableKey),
+  };
+}
+
 export function getShopifyConfig() {
   const storeDomain = process.env.SHOPIFY_STORE_DOMAIN;
   const storefrontToken = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN;
