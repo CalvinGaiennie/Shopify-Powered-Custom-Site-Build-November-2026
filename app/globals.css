@@ -59,3 +59,48 @@ a {
 .section-surface {
   background-color: var(--background);
 }
+
+/*
+ * Admin CRUD + login: Windows Chrome/Edge often paint inputs with light UA/autofill
+ * backgrounds and dark text despite Tailwind text-white / bg-msb-brown.
+ */
+[data-admin-shell] input:not([type="checkbox"]):not([type="hidden"]),
+[data-admin-shell] textarea,
+[data-admin-login] input:not([type="checkbox"]):not([type="hidden"]) {
+  color: #fff;
+  background-color: var(--msb-brown);
+  caret-color: #fff;
+  color-scheme: dark;
+}
+
+[data-admin-shell] input:not([type="checkbox"]):not([type="hidden"])::-webkit-calendar-picker-indicator,
+[data-admin-login] input:not([type="checkbox"]):not([type="hidden"])::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+[data-admin-shell] input:not([type="checkbox"]):not([type="hidden"]):-webkit-autofill,
+[data-admin-shell] input:not([type="checkbox"]):not([type="hidden"]):-webkit-autofill:hover,
+[data-admin-shell] input:not([type="checkbox"]):not([type="hidden"]):-webkit-autofill:focus,
+[data-admin-shell] input:not([type="checkbox"]):not([type="hidden"]):-webkit-autofill:active,
+[data-admin-shell] textarea:-webkit-autofill,
+[data-admin-shell] textarea:-webkit-autofill:hover,
+[data-admin-shell] textarea:-webkit-autofill:focus,
+[data-admin-shell] textarea:-webkit-autofill:active,
+[data-admin-login] input:not([type="checkbox"]):not([type="hidden"]):-webkit-autofill,
+[data-admin-login] input:not([type="checkbox"]):not([type="hidden"]):-webkit-autofill:hover,
+[data-admin-login] input:not([type="checkbox"]):not([type="hidden"]):-webkit-autofill:focus,
+[data-admin-login] input:not([type="checkbox"]):not([type="hidden"]):-webkit-autofill:active {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  box-shadow: 0 0 0 1000px var(--msb-brown) inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--msb-brown) inset;
+  transition: background-color 99999s ease-out 0s;
+}
+
+[data-admin-shell] input[type="number"]::-webkit-inner-spin-button,
+[data-admin-shell] input[type="number"]::-webkit-outer-spin-button,
+[data-admin-login] input[type="number"]::-webkit-inner-spin-button,
+[data-admin-login] input[type="number"]::-webkit-outer-spin-button {
+  filter: invert(1);
+  opacity: 0.8;
+}
