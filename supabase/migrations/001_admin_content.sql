@@ -61,39 +61,48 @@ alter table public.admin_merch enable row level security;
 alter table public.newsletter_subscribers enable row level security;
 
 -- Public (anon) may read published homepage rows only
+drop policy if exists "anon_read_published_shows" on public.admin_shows;
 create policy "anon_read_published_shows"
   on public.admin_shows for select to anon
   using (published = true);
 
+drop policy if exists "anon_read_published_music" on public.admin_music;
 create policy "anon_read_published_music"
   on public.admin_music for select to anon
   using (published = true);
 
+drop policy if exists "anon_read_published_merch" on public.admin_merch;
 create policy "anon_read_published_merch"
   on public.admin_merch for select to anon
   using (published = true);
 
 -- Authenticated admins: full CRUD on content tables (includes unpublished rows)
+drop policy if exists "auth_all_shows" on public.admin_shows;
 create policy "auth_all_shows"
   on public.admin_shows for all to authenticated
   using (true) with check (true);
 
+drop policy if exists "auth_all_music" on public.admin_music;
 create policy "auth_all_music"
   on public.admin_music for all to authenticated
   using (true) with check (true);
 
+drop policy if exists "auth_all_merch" on public.admin_merch;
 create policy "auth_all_merch"
   on public.admin_merch for all to authenticated
   using (true) with check (true);
 
+drop policy if exists "auth_read_newsletter" on public.newsletter_subscribers;
 create policy "auth_read_newsletter"
   on public.newsletter_subscribers for select to authenticated
   using (true);
 
+drop policy if exists "auth_delete_newsletter" on public.newsletter_subscribers;
 create policy "auth_delete_newsletter"
   on public.newsletter_subscribers for delete to authenticated
   using (true);
 
+drop policy if exists "auth_insert_newsletter" on public.newsletter_subscribers;
 create policy "auth_insert_newsletter"
   on public.newsletter_subscribers for insert to authenticated
   with check (true);
