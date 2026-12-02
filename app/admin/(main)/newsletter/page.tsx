@@ -1,14 +1,9 @@
-import { deleteSubscriber } from "@/app/admin/actions";
-import { ResourceTable } from "@/components/admin/resource-table";
-import { createClient } from "@/utils/supabase/server";
+import { Suspense } from "react";
 
-export default async function AdminNewsletterPage() {
-  const supabase = await createClient();
-  const { data: rows } = await supabase
-    .from("newsletter_subscribers")
-    .select("id, email, subscribed_at")
-    .order("subscribed_at", { ascending: false });
+import { AdminTableSkeleton } from "@/components/admin/admin-table-skeleton";
+import { NewsletterTableSection } from "@/components/admin/newsletter-table-section";
 
+export default function AdminNewsletterPage() {
   return (
     <div className="space-y-8">
       <div>
@@ -18,32 +13,9 @@ export default async function AdminNewsletterPage() {
         </p>
       </div>
 
-      <ResourceTable
-        rows={rows ?? []}
-        emptyMessage="No subscribers in Supabase yet."
-        columns={[
-          { header: "EMAIL", cell: (r) => r.email },
-          {
-            header: "SUBSCRIBED",
-            cell: (r) =>
-              new Date(r.subscribed_at).toLocaleString("en-US", {
-                dateStyle: "medium",
-                timeStyle: "short",
-              }),
-          },
-          {
-            header: "",
-            cell: (r) => (
-              <form action={deleteSubscriber}>
-                <input type="hidden" name="id" value={r.id} />
-                <button type="submit" className="text-xs text-red-300 hover:underline">
-                  Remove
-                </button>
-              </form>
-            ),
-          },
-        ]}
-      />
+      <Suspense fallback={<AdminTableSkeleton />}>
+        <NewsletterTableSection />
+      </Suspense>
     </div>
   );
 }

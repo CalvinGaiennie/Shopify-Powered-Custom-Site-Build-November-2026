@@ -1,18 +1,14 @@
-import { deleteMerch, upsertMerch } from "@/app/admin/actions";
+import { Suspense } from "react";
+
+import { upsertMerch } from "@/app/admin/actions";
 import {
   ADMIN_CHECKBOX_CLASS,
   ADMIN_INPUT_CLASS,
 } from "@/components/admin/admin-field-classes";
-import { ResourceTable } from "@/components/admin/resource-table";
-import { createClient } from "@/utils/supabase/server";
+import { AdminTableSkeleton } from "@/components/admin/admin-table-skeleton";
+import { MerchTableSection } from "@/components/admin/merch-table-section";
 
-export default async function AdminMerchPage() {
-  const supabase = await createClient();
-  const { data: rows } = await supabase
-    .from("admin_merch")
-    .select("*")
-    .order("sort_order", { ascending: true });
-
+export default function AdminMerchPage() {
   return (
     <div className="space-y-8">
       <div>
@@ -22,26 +18,9 @@ export default async function AdminMerchPage() {
         </p>
       </div>
 
-      <ResourceTable
-        rows={rows ?? []}
-        emptyMessage="No merch items yet."
-        columns={[
-          { header: "TITLE", cell: (r) => r.title },
-          { header: "PRICE", cell: (r) => r.price_display },
-          { header: "PUBLISHED", cell: (r) => (r.published ? "Yes" : "No") },
-          {
-            header: "",
-            cell: (r) => (
-              <form action={deleteMerch}>
-                <input type="hidden" name="id" value={r.id} />
-                <button type="submit" className="text-xs text-red-300 hover:underline">
-                  Delete
-                </button>
-              </form>
-            ),
-          },
-        ]}
-      />
+      <Suspense fallback={<AdminTableSkeleton />}>
+        <MerchTableSection />
+      </Suspense>
 
       <section className="space-y-4 border border-white/15 p-4">
         <h2 className="font-display text-sm tracking-[0.18em]">ADD MERCH ITEM</h2>
