@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useCallback, useRef } from "react";
 import { assets } from "@/data/site";
 
@@ -10,7 +9,6 @@ const REQUIRED_CLICKS = 5;
 const RESET_MS = 3500;
 
 export function AdminLogoLink() {
-  const router = useRouter();
   const clickCount = useRef(0);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -23,24 +21,31 @@ export function AdminLogoLink() {
     }, RESET_MS);
   }, []);
 
-  const onLogoClick = useCallback(() => {
-    clickCount.current += 1;
-    scheduleReset();
-
-    if (clickCount.current >= REQUIRED_CLICKS) {
-      clickCount.current = 0;
-      if (resetTimer.current) {
-        clearTimeout(resetTimer.current);
+  const onLogoPointerDown = useCallback(
+    (event: React.PointerEvent<HTMLButtonElement>) => {
+      if (event.button !== 0) {
+        return;
       }
-      router.push("/admin/login");
-    }
-  }, [router, scheduleReset]);
+      event.preventDefault();
+      clickCount.current += 1;
+      scheduleReset();
+
+      if (clickCount.current >= REQUIRED_CLICKS) {
+        clickCount.current = 0;
+        if (resetTimer.current) {
+          clearTimeout(resetTimer.current);
+        }
+        window.location.assign("/admin/login");
+      }
+    },
+    [scheduleReset],
+  );
 
   return (
     <button
       type="button"
-      className="shrink-0 cursor-pointer border-0 bg-transparent p-0"
-      onClick={onLogoClick}
+      className="shrink-0 cursor-pointer border-0 bg-transparent p-0 touch-manipulation"
+      onPointerDown={onLogoPointerDown}
       aria-label="Michael Scott Boudreaux"
     >
       <Image
@@ -48,7 +53,8 @@ export function AdminLogoLink() {
         alt=""
         width={150}
         height={150}
-        className="h-12 w-auto md:h-[82px]"
+        className="pointer-events-none h-12 w-auto select-none md:h-[82px]"
+        draggable={false}
         priority
       />
     </button>
