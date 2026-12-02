@@ -7,7 +7,8 @@ import { useCallback, useRef } from "react";
 import { assets } from "@/data/site";
 
 const REQUIRED_CLICKS = 5;
-const RESET_MS = 2000;
+/** Time allowed between consecutive taps before the counter resets. */
+const RESET_MS = 3500;
 
 export function AdminLogoLink() {
   const router = useRouter();
@@ -23,25 +24,32 @@ export function AdminLogoLink() {
     }, RESET_MS);
   }, []);
 
+  const scrollToHome = useCallback(() => {
+    document.getElementById("home")?.scrollIntoView({ behavior: "smooth" });
+  }, []);
+
   const onLogoClick = useCallback(
     (event: React.MouseEvent<HTMLAnchorElement>) => {
+      event.preventDefault();
       clickCount.current += 1;
       scheduleReset();
 
       if (clickCount.current >= REQUIRED_CLICKS) {
-        event.preventDefault();
         clickCount.current = 0;
         if (resetTimer.current) {
           clearTimeout(resetTimer.current);
         }
         router.push("/admin/login");
+        return;
       }
+
+      scrollToHome();
     },
-    [router, scheduleReset],
+    [router, scheduleReset, scrollToHome],
   );
 
   return (
-    <Link href="#home" className="shrink-0" onClick={onLogoClick}>
+    <Link href="#home" className="shrink-0" onClick={onLogoClick} prefetch={false}>
       <Image
         src={assets.logo}
         alt="Michael Scott Boudreaux"
