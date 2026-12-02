@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
-import { assets, navLinks } from "@/data/site";
+import { AdminLogoLink } from "@/components/admin-logo-link";
+import { navLinks } from "@/data/site";
 import { CartLink } from "@/components/cart-link";
 import { MobileNav } from "@/components/mobile-nav";
 
@@ -14,16 +14,7 @@ export function SiteHeader() {
           </div>
 
           <div className="flex flex-1 justify-center md:justify-center">
-            <Link href="#home" className="shrink-0">
-              <Image
-                src={assets.logo}
-                alt="Michael Scott Boudreaux"
-                width={150}
-                height={150}
-                className="h-12 w-auto md:h-[82px]"
-                priority
-              />
-            </Link>
+            <AdminLogoLink />
           </div>
 
           <div className="flex w-10 shrink-0 justify-end md:w-auto md:flex-1">

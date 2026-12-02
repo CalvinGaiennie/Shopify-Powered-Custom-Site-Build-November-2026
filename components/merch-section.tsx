@@ -1,9 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getPublishedMerch } from "@/lib/content";
 import { getMerchProducts, getShopifyCartUrl } from "@/lib/shopify";
 
 export async function MerchSection() {
-  const { products, source } = await getMerchProducts(3);
+  const shopify = await getMerchProducts(3);
+  const dbMerch = await getPublishedMerch(3);
+
+  const products =
+    shopify.source === "shopify"
+      ? shopify.products
+      : dbMerch.source === "database"
+        ? dbMerch.products
+        : shopify.products;
+
+  const source =
+    shopify.source === "shopify"
+      ? "shopify"
+      : dbMerch.source === "database"
+        ? "database"
+        : shopify.source;
+
   const cartUrl = getShopifyCartUrl();
 
   return (
@@ -17,7 +34,9 @@ export async function MerchSection() {
           <p className="text-sm text-white/60 md:text-base">
             {source === "shopify"
               ? "Featured items from the MSB shop."
-              : "Shop preview — Shopify Storefront connects here when credentials are added."}
+              : source === "database"
+                ? "Featured items from MSB admin."
+                : "Shop preview — Shopify Storefront connects here when credentials are added."}
           </p>
         </div>
 
