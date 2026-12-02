@@ -104,3 +104,9 @@ a {
   filter: invert(1);
   opacity: 0.8;
 }
+
+/* Active admin nav tab: white pill — label must be msb-brown (global `a { inherit }` else stays white). */
+[data-admin-shell] nav a[aria-current="page"] {
+  color: var(--msb-brown) !important;
+  background-color: #ffffff;
+}
